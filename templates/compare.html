@@ -1,0 +1,89 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero">
+    <h1>Compare Companies</h1>
+    <p>Compare two companies and discover their differences.</p>
+</section>
+
+<div class="panel">
+
+    <form method="POST">
+
+        <label>First Company</label>
+        <select name="company1" required>
+            <option value="">Select Company</option>
+            {% for c in companies %}
+            <option value="{{ c.id }}"
+            {% if company1 and company1.id == c.id %}selected{% endif %}>
+            {{ c.name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <label>Second Company</label>
+        <select name="company2" required>
+            <option value="">Select Company</option>
+            {% for c in companies %}
+            <option value="{{ c.id }}"
+            {% if company2 and company2.id == c.id %}selected{% endif %}>
+            {{ c.name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <button type="submit">Compare Now</button>
+
+    </form>
+
+</div>
+
+{% if company1 and company2 %}
+
+<div class="sectionhead">
+    <h2>Comparison Results</h2>
+</div>
+
+<div class="panel" style="overflow-x:auto">
+    <table>
+        <tr>
+            <th>Details</th>
+            <th>{{ company1.name }}</th>
+            <th>{{ company2.name }}</th>
+        </tr>
+
+        <tr>
+            <td>Industry</td>
+            <td>{{ company1.industry }}</td>
+            <td>{{ company2.industry }}</td>
+        </tr>
+
+        <tr>
+            <td>Location</td>
+            <td>{{ company1.city }}</td>
+            <td>{{ company2.city }}</td>
+        </tr>
+
+        <tr>
+            <td>Company Size</td>
+            <td>{{ company1.size }}</td>
+            <td>{{ company2.size }}</td>
+        </tr>
+
+        <tr>
+            <td>Website</td>
+            <td><a href="{{ company1.website }}">Visit Website</a></td>
+            <td><a href="{{ company2.website }}">Visit Website</a></td>
+        </tr>
+    </table>
+</div>
+
+{% endif %}
+
+{% endblock %}

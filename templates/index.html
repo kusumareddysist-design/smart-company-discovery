@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Discover companies that move you forward.</h1>
+  <p>Search a curated directory, explore company profiles and find organizations that match your interests.</p>
+  <form class="filters" method="get">
+    <input name="q" value="{{ q }}" placeholder="Search company or keyword...">
+    <select name="industry"><option value="">All industries</option>{% for x in industries %}<option {% if industry==x %}selected{% endif %}>{{x}}</option>{% endfor %}</select>
+    <select name="city"><option value="">All locations</option>{% for x in cities %}<option {% if city==x %}selected{% endif %}>{{x}}</option>{% endfor %}</select>
+    <button type="submit">Search</button>
+  </form>
+</section>
+<div class="stats">
+ <div class="stat"><small>Companies in directory</small><strong>{{total}}</strong></div>
+ <div class="stat"><small>Your favourites</small><strong>{{fav_count}}</strong></div>
+ <div class="stat"><small>Recent search terms</small><strong>{{recent|length}}</strong></div>
+</div>
+{% if recommendations %}
+<div class="sectionhead"><h2>Suggested matches</h2><span class="muted">Based on your selected filters</span></div>
+<div class="grid">{% for c in recommendations %}<article class="card company"><span class="tag">Suggested</span><h3>{{c.name}}</h3><div class="meta">{{c.industry}} · {{c.city}}</div><p>{{c.description}}</p><a class="btn small" href="{{url_for('detail',company_id=c.id)}}">Explore company</a></article>{% endfor %}</div>
+{% endif %}
+<div class="sectionhead"><h2>Company directory</h2><span class="muted">{{companies|length}} results</span></div>
+<div class="grid">
+{% for c in companies %}
+<article class="card company">
+ <span class="tag">{{c.industry}}</span><h3>{{c.name}}</h3><div class="meta">📍 {{c.city}} &nbsp; · &nbsp; {{c.size}} employees</div>
+ <p>{{c.description}}</p>
+ <div class="actions"><a class="btn small" href="{{url_for('detail',company_id=c.id)}}">View profile</a>
+ <form method="post" action="{{url_for('favorite',company_id=c.id)}}"><button class="small secondary" type="submit">{% if c.id in favorites %}★ Saved{% else %}☆ Save{% endif %}</button></form></div>
+</article>
+{% else %}<div class="panel empty">No companies match your search. Try another keyword or filter.</div>{% endfor %}
+</div>
+{% endblock %}
